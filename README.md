@@ -72,11 +72,10 @@ No topo da ficha há um **calendário**: escolha outra data para ver ou completa
 
 Sua clínica quer uma ferramenta sob medida, uma adaptação desta ficha ou outro serviço específico? Fale com a gente:
 
-- **Mauricio Oliveira** — desenvolvimento e suporte técnico
+- **Mauricio Oliveira** — desenvolvimento, suporte técnico e serviços para clínicas
   - WhatsApp: [(19) 99502-4993](https://wa.me/5519995024993)
-  - E-mail: [mauricioakazi@outlook.com](mailto:mauricioakazi@outlook.com)
-- **Lúcia Linhares** — anestesia veterinária
   - WhatsApp: [(88) 99676-7183](https://wa.me/5588996767183)
+  - E-mail: [mauricioakazi@outlook.com](mailto:mauricioakazi@outlook.com)
 
 ## Licença
 
