@@ -67,6 +67,17 @@ No topo da ficha há um **calendário**: escolha outra data para ver ou completa
 - Exportação em CSV (separador `;`, compatível com Excel em português) e layout de impressão A4 paisagem.
 - Publicável em qualquer hospedagem estática, como o GitHub Pages: basta servir o `index.html` na raiz.
 
+
+## 📞 Contato
+
+Sua clínica quer uma ferramenta sob medida, uma adaptação desta ficha ou outro serviço específico? Fale com a gente:
+
+- **Mauricio Oliveira** — desenvolvimento e suporte técnico
+  - WhatsApp: [(19) 99502-4993](https://wa.me/5519995024993)
+  - E-mail: [mauricioakazi@outlook.com](mailto:mauricioakazi@outlook.com)
+- **Lúcia Linhares** — anestesia veterinária
+  - WhatsApp: [(88) 99676-7183](https://wa.me/5588996767183)
+
 ## Licença
 
 MIT — uso livre, inclusive comercial, mantendo o aviso de copyright.
