@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/logo.svg" alt="Logo da Ficha de Atendimento Veterinário" width="160"></p>
+
 # Ficha de Controle de Atendimento Diário — Clínica Veterinária
 
 > **Descrição:** Tabela virtual gratuita e de código aberto para clínicas veterinárias organizarem os atendimentos do dia e o acolhimento dos tutores. Registra nome do tutor, nome do pet, telefone e o que ele veio fazer, salvando tudo no próprio navegador, sem servidor, sem cadastro e sem custo. Feita em um único arquivo HTML, com CSS e JavaScript puros.

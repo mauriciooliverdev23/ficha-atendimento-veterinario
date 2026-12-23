@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Logo da Ficha de Atendimento Veterinário">
+  <rect width="512" height="512" rx="96" fill="#1b1f6b"/>
+  <rect x="126" y="108" width="260" height="330" rx="28" fill="none" stroke="#12b5a5" stroke-width="22"/>
+  <rect x="196" y="76" width="120" height="64" rx="18" fill="#12b5a5"/>
+  <circle cx="256" cy="76" r="26" fill="#12b5a5"/>
+  <g fill="#12b5a5">
+    <ellipse cx="176" cy="262" rx="30" ry="42" transform="rotate(-18 176 262)"/>
+    <ellipse cx="228" cy="224" rx="32" ry="46" transform="rotate(-6 228 224)"/>
+    <ellipse cx="288" cy="224" rx="32" ry="46" transform="rotate(6 288 224)"/>
+    <ellipse cx="338" cy="262" rx="30" ry="42" transform="rotate(18 338 262)"/>
+    <path d="M256 300c52 0 92 42 92 84 0 30-24 48-54 48-14 0-24-5-38-5s-24 5-38 5c-30 0-54-18-54-48 0-42 40-84 92-84z"/>
+  </g>
+  <g fill="none" stroke="#1b1f6b" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M164 262l9 10 18-20"/>
+    <path d="M216 224l9 10 18-20"/>
+    <path d="M276 224l9 10 18-20"/>
+    <path d="M326 262l9 10 18-20"/>
+  </g>
+</svg>
