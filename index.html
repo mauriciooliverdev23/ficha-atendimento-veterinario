@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ficha de Controle de Atendimento Diário</title>
+  <style>
+    :root {
+      --primary: #1e4268;
+      --primary-hover: #15304d;
+      --text-dark: #0f172a;
+      --text-muted: #475569;
+      --border-color: #94a3b8;
+      --row-alt: #f1f5f9;
+      --bg-page: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-dark);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Barra de ferramentas (não sai na impressão) */
+    .toolbar {
+      width: 100%;
+      max-width: 1120px;
+      background: #ffffff;
+      padding: 14px 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      margin-bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .toolbar-top {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Navegador de datas */
+    .date-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      background: #f1f5f9;
+      padding: 6px 10px;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+    }
+
+    .date-nav label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-right: 4px;
+    }
+
+    .date-nav input[type="date"] {
+      border: 1px solid #cbd5e1;
+      border-radius: 5px;
+      padding: 6px 10px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-dark);
+      background: #ffffff;
+      cursor: pointer;
+    }
+
+    .btn-nav {
+      background: #ffffff;
+      color: var(--text-dark);
+      border: 1px solid #cbd5e1;
+      padding: 6px 10px;
+      font-size: 13px;
+    }
+
+    .btn-nav:hover {
+      background: #e2e8f0;
+    }
+
+    /* Lista rápida de dias salvos */
+    .saved-days-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      padding-top: 8px;
+      border-top: 1px solid #e2e8f0;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .day-chip {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      color: var(--text-dark);
+      padding: 4px 10px;
+      border-radius: 14px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .day-chip:hover {
+      background: #e2e8f0;
+    }
+
+    .day-chip.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    button {
+      border: none;
+      border-radius: 6px;
+      padding: 9px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s, transform 0.05s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+    }
+
+    .btn-success {
+      background-color: #15803d;
+      color: #ffffff;
+    }
+
+    .btn-success:hover {
+      background-color: #166534;
+    }
+
+    .btn-secondary {
+      background-color: #f8fafc;
+      color: var(--text-dark);
+      border: 1px solid #cbd5e1;
+    }
+
+    .btn-secondary:hover {
+      background-color: #e2e8f0;
+    }
+
+    .btn-danger {
+      background-color: #fee2e2;
+      color: #b91c1c;
+    }
+
+    .btn-danger:hover {
+      background-color: #fecaca;
+    }
+
+    /* Folha A4 Paisagem */
+    .sheet {
+      width: 100%;
+      max-width: 1120px;
+      background: #ffffff;
+      padding: 24px 28px;
+      border-radius: 4px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+    }
+
+    .sheet-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 12px;
+      gap: 16px;
+    }
+
+    .sheet-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: 0.2px;
+    }
+
+    .sheet-subtitle {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .date-box {
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+
+    .date-box input {
+      border: none;
+      border-bottom: 1.5px solid var(--text-dark);
+      text-align: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-dark);
+      background: transparent;
+      outline: none;
+      padding: 2px 0;
+    }
+
+    .date-box input.day,
+    .date-box input.month {
+      width: 32px;
+    }
+
+    .date-box input.year {
+      width: 28px;
+    }
+
+    /* Tabela */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+
+    th {
+      background-color: var(--primary);
+      color: #ffffff;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 8px 6px;
+      border: 1px solid var(--primary);
+      text-align: center;
+    }
+
+    td {
+      border: 1px solid var(--border-color);
+      height: 25px;
+      padding: 0;
+      vertical-align: middle;
+    }
+
+    tbody tr:nth-child(even) {
+      background-color: var(--row-alt);
+    }
+
+    td.col-num {
+      text-align: center;
+      font-weight: 700;
+      font-size: 11.5px;
+      color: var(--text-dark);
+      user-select: none;
+    }
+
+    td input {
+      width: 100%;
+      height: 100%;
+      border: none;
+      background: transparent;
+      padding: 2px 6px;
+      font-family: inherit;
+      font-size: 12px;
+      color: var(--text-dark);
+      outline: none;
+    }
+
+    td input:focus {
+      background-color: #dbeafe;
+    }
+
+    /* Larguras das colunas */
+    .w-num { width: 4.5%; }
+    .w-tutor { width: 24.5%; }
+    .w-tel { width: 15.5%; }
+    .w-pet { width: 15.5%; }
+    .w-obs { width: 40%; }
+
+    /* Rodapé */
+    .sheet-footer {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .sheet-footer input {
+      flex: 1;
+      max-width: 480px;
+      border: none;
+      border-bottom: 1.5px solid var(--text-dark);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-dark);
+      padding: 2px 4px;
+      background: transparent;
+      outline: none;
+    }
+
+    .sheet-footer input:focus {
+      background-color: #eff6ff;
+    }
+
+    /* Estilos de Impressão / Exportação PDF */
+    @media print {
+      @page {
+        size: A4 landscape;
+        margin: 8mm 10mm;
+      }
+
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+
+      .toolbar {
+        display: none !important;
+      }
+
+      .sheet {
+        max-width: 100%;
+        box-shadow: none;
+        padding: 0;
+        border-radius: 0;
+      }
+
+      .sheet-title {
+        font-size: 16px;
+      }
+
+      .sheet-subtitle {
+        font-size: 10px;
+      }
+
+      .sheet-header {
+        margin-bottom: 8px;
+      }
+
+      th {
+        font-size: 10px;
+        padding: 5px 4px;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      tbody tr:nth-child(even) {
+        background-color: var(--row-alt) !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      td {
+        height: 21px;
+      }
+
+      td.col-num,
+      td input {
+        font-size: 10.5px;
+      }
+
+      td input:focus,
+      .sheet-footer input:focus {
+        background-color: transparent;
+      }
+
+      .sheet-footer {
+        margin-top: 8px;
+        font-size: 11px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toolbar">
+    <div class="toolbar-top">
+      <div class="date-nav">
+        <label for="seletor-data">📅 Data da Ficha:</label>
+        <button type="button" class="btn-nav" onclick="mudarDia(-1)" title="Dia anterior">◀ Anterior</button>
+        <input type="date" id="seletor-data" onchange="selecionarData(this.value)">
+        <button type="button" class="btn-nav" onclick="mudarDia(1)" title="Próximo dia">Próximo ▶</button>
+        <button type="button" class="btn-nav" onclick="irParaHoje()" title="Voltar para hoje">Hoje</button>
+      </div>
+
+      <div class="toolbar-actions">
+        <button type="button" class="btn-primary" onclick="exportarPDF()">🖨️ Salvar PDF / Imprimir</button>
+        <button type="button" class="btn-success" onclick="exportarCSV()">📊 Exportar Excel (CSV)</button>
+        <button type="button" class="btn-secondary" onclick="adicionarLinha()">➕ Adicionar Linha</button>
+        <button type="button" class="btn-danger" onclick="limparDiaAtual()">🗑️ Limpar Este Dia</button>
+      </div>
+    </div>
+
+    <div class="saved-days-bar" id="lista-dias-salvos">
+      <!-- Chips de datas com registros salvos -->
+    </div>
+  </div>
+
+  <div class="sheet">
+    <div class="sheet-header">
+      <div>
+        <div class="sheet-title">FICHA DE CONTROLE DE ATENDIMENTO DIÁRIO</div>
+        <div class="sheet-subtitle">Registro de Tutores, Pets e Procedimentos / Observações do Dia</div>
+      </div>
+      <div class="date-box">
+        Data:
+        <input type="text" id="data-dia" class="day" readonly> /
+        <input type="text" id="data-mes" class="month" readonly> / 202<input type="text" id="data-ano" class="year" readonly>
+      </div>
+    </div>
+
+    <table id="tabela-atendimento">
+      <thead>
+        <tr>
+          <th class="w-num">Nº</th>
+          <th class="w-tutor">NOME DO TUTOR</th>
+          <th class="w-tel">TELEFONE / WHATSAPP</th>
+          <th class="w-pet">NOME DO PET</th>
+          <th class="w-obs">OBSERVAÇÃO / MOTIVO DO ATENDIMENTO</th>
+        </tr>
+      </thead>
+      <tbody id="corpo-tabela">
+        <!-- Linhas geradas via JavaScript -->
+      </tbody>
+    </table>
+
+    <div class="sheet-footer">
+      <span>Responsável pelo preenchimento:</span>
+      <input type="text" id="responsavel" aria-label="Responsável pelo preenchimento">
+    </div>
+  </div>
+
+  <script>
+    const DB_KEY = 'fichas_atendimento_por_dia_v2';
+    const LEGACY_KEY = 'ficha_atendimento_diario_v1';
+    const DEFAULT_ROWS = 25;
+
+    const corpoTabela = document.getElementById('corpo-tabela');
+    const seletorData = document.getElementById('seletor-data');
+    const inputDia = document.getElementById('data-dia');
+    const inputMes = document.getElementById('data-mes');
+    const inputAno = document.getElementById('data-ano');
+    const inputResp = document.getElementById('responsavel');
+    const listaDiasSalvos = document.getElementById('lista-dias-salvos');
+
+    let dataAtualISO = '';
+
+    function obterHojeISO() {
+      const hoje = new Date();
+      const y = hoje.getFullYear();
+      const m = String(hoje.getMonth() + 1).padStart(2, '0');
+      const d = String(hoje.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function formatarDataBR(iso) {
+      const [y, m, d] = iso.split('-');
+      return `${d}/${m}/${y}`;
+    }
+
+    function formatarNumero(num) {
+      return String(num).padStart(2, '0');
+    }
+
+    function carregarBanco() {
+      let db = {};
+      try {
+        const raw = localStorage.getItem(DB_KEY);
+        if (raw) db = JSON.parse(raw);
+      } catch (e) {
+        console.error('Erro ao ler histórico:', e);
+      }
+
+      // Migra dados da versão anterior, se existirem
+      const legacyRaw = localStorage.getItem(LEGACY_KEY);
+      if (legacyRaw) {
+        try {
+          const leg = JSON.parse(legacyRaw);
+          if (leg.dia && leg.mes) {
+            const anoCompleto = '202' + (leg.ano || '6');
+            const isoLeg = `${anoCompleto}-${leg.mes.padStart(2, '0')}-${leg.dia.padStart(2, '0')}`;
+            if (!db[isoLeg]) {
+              db[isoLeg] = {
+                responsavel: leg.responsavel || '',
+                linhas: leg.linhas || []
+              };
+              localStorage.setItem(DB_KEY, JSON.stringify(db));
+            }
+          }
+          localStorage.removeItem(LEGACY_KEY);
+        } catch (e) {}
+      }
+
+      return db;
+    }
+
+    function salvarBanco(db) {
+      localStorage.setItem(DB_KEY, JSON.stringify(db));
+    }
+
+    function aplicarMascaraTelefone(input) {
+      let v = input.value.replace(/\D/g, '').slice(0, 11);
+      if (v.length > 6) {
+        v = v.replace(/^(\d{2})(\d{5})(\d{0,4}).*/, '($1) $2-$3');
+      } else if (v.length > 2) {
+        v = v.replace(/^(\d{2})(\d{0,5})/, '($1) $2');
+      } else if (v.length > 0) {
+        v = v.replace(/^(\d*)/, '($1');
+      }
+      input.value = v;
+    }
+
+    function criarLinhaHTML(numero, dados = {}) {
+      const tr = document.createElement('tr');
+
+      const tdNum = document.createElement('td');
+      tdNum.className = 'col-num';
+      tdNum.textContent = formatarNumero(numero);
+      tr.appendChild(tdNum);
+
+      const campos = [
+        { key: 'tutor', valor: dados.tutor || '' },
+        { key: 'telefone', valor: dados.telefone || '', isTel: true },
+        { key: 'pet', valor: dados.pet || '' },
+        { key: 'obs', valor: dados.obs || '' }
+      ];
+
+      campos.forEach(campo => {
+        const td = document.createElement('td');
+        const input = document.createElement('input');
+        input.type = 'text';
+        input.dataset.campo = campo.key;
+        input.value = campo.valor;
+
+        input.addEventListener('input', () => {
+          if (campo.isTel) aplicarMascaraTelefone(input);
+          salvarDiaAtual();
+        });
+
+        td.appendChild(input);
+        tr.appendChild(td);
+      });
+
+      return tr;
+    }
+
+    function temConteudo(registro) {
+      if (!registro) return false;
+      if (registro.responsavel && registro.responsavel.trim() !== '') return true;
+      return (registro.linhas || []).some(l =>
+        (l.tutor && l.tutor.trim()) ||
+        (l.telefone && l.telefone.trim()) ||
+        (l.pet && l.pet.trim()) ||
+        (l.obs && l.obs.trim())
+      );
+    }
+
+    function salvarDiaAtual() {
+      if (!dataAtualISO) return;
+      const db = carregarBanco();
+
+      const linhas = [];
+      corpoTabela.querySelectorAll('tr').forEach(tr => {
+        linhas.push({
+          tutor: tr.querySelector('[data-campo="tutor"]').value,
+          telefone: tr.querySelector('[data-campo="telefone"]').value,
+          pet: tr.querySelector('[data-campo="pet"]').value,
+          obs: tr.querySelector('[data-campo="obs"]').value
+        });
+      });
+
+      const registro = {
+        responsavel: inputResp.value,
+        linhas
+      };
+
+      if (temConteudo(registro) || linhas.length > DEFAULT_ROWS) {
+        db[dataAtualISO] = registro;
+      } else {
+        delete db[dataAtualISO];
+      }
+
+      salvarBanco(db);
+      atualizarBarraDiasSalvos(db);
+    }
+
+    function atualizarBarraDiasSalvos(db = carregarBanco()) {
+      const datasComDados = Object.keys(db)
+        .filter(iso => temConteudo(db[iso]))
+        .sort();
+
+      listaDiasSalvos.innerHTML = '';
+
+      const titulo = document.createElement('strong');
+      titulo.textContent = 'Fichas salvas: ';
+      listaDiasSalvos.appendChild(titulo);
+
+      if (datasComDados.length === 0) {
+        const vazio = document.createElement('span');
+        vazio.textContent = 'Nenhuma ficha preenchida ainda.';
+        listaDiasSalvos.appendChild(vazio);
+        return;
+      }
+
+      datasComDados.forEach(iso => {
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'day-chip' + (iso === dataAtualISO ? ' active' : '');
+        const qtdAtendimentos = (db[iso].linhas || []).filter(l =>
+          (l.tutor && l.tutor.trim()) || (l.pet && l.pet.trim())
+        ).length;
+
+        chip.textContent = `${formatarDataBR(iso)} (${qtdAtendimentos})`;
+        chip.title = `Abrir ficha do dia ${formatarDataBR(iso)}`;
+        chip.onclick = () => selecionarData(iso);
+        listaDiasSalvos.appendChild(chip);
+      });
+    }
+
+    function selecionarData(iso) {
+      if (!iso) return;
+      dataAtualISO = iso;
+      seletorData.value = iso;
+
+      const [ano, mes, dia] = iso.split('-');
+      inputDia.value = dia;
+      inputMes.value = mes;
+      inputAno.value = ano.slice(-1);
+
+      const db = carregarBanco();
+      const registro = db[iso] || { responsavel: '', linhas: [] };
+
+      inputResp.value = registro.responsavel || '';
+      corpoTabela.innerHTML = '';
+
+      const totalLinhas = Math.max(DEFAULT_ROWS, (registro.linhas || []).length);
+      for (let i = 0; i < totalLinhas; i++) {
+        corpoTabela.appendChild(criarLinhaHTML(i + 1, registro.linhas[i] || {}));
+      }
+
+      atualizarBarraDiasSalvos(db);
+    }
+
+    function mudarDia(delta) {
+      const [y, m, d] = dataAtualISO.split('-').map(Number);
+      const dt = new Date(y, m - 1, d + delta);
+      const novoY = dt.getFullYear();
+      const novoM = String(dt.getMonth() + 1).padStart(2, '0');
+      const novoD = String(dt.getDate()).padStart(2, '0');
+      selecionarData(`${novoY}-${novoM}-${novoD}`);
+    }
+
+    function irParaHoje() {
+      selecionarData(obterHojeISO());
+    }
+
+    function adicionarLinha() {
+      const totalAtual = corpoTabela.querySelectorAll('tr').length;
+      corpoTabela.appendChild(criarLinhaHTML(totalAtual + 1));
+      salvarDiaAtual();
+    }
+
+    function limparDiaAtual() {
+      if (!confirm(`Deseja apagar todos os dados apenas do dia ${formatarDataBR(dataAtualISO)}?`)) return;
+      const db = carregarBanco();
+      delete db[dataAtualISO];
+      salvarBanco(db);
+      selecionarData(dataAtualISO);
+    }
+
+    function exportarPDF() {
+      window.print();
+    }
+
+    function exportarCSV() {
+      const dataStr = formatarDataBR(dataAtualISO);
+      const responsavel = inputResp.value.trim();
+
+      let csv = '\uFEFF';
+      csv += `FICHA DE CONTROLE DE ATENDIMENTO DIÁRIO;Data: ${dataStr};Responsável: ${responsavel}\n\n`;
+      csv += 'Nº;NOME DO TUTOR;TELEFONE / WHATSAPP;NOME DO PET;OBSERVAÇÃO / MOTIVO DO ATENDIMENTO\n';
+
+      corpoTabela.querySelectorAll('tr').forEach((tr, idx) => {
+        const num = formatarNumero(idx + 1);
+        const tutor = tr.querySelector('[data-campo="tutor"]').value.replace(/;/g, ',').trim();
+        const tel = tr.querySelector('[data-campo="telefone"]').value.replace(/;/g, ',').trim();
+        const pet = tr.querySelector('[data-campo="pet"]').value.replace(/;/g, ',').trim();
+        const obs = tr.querySelector('[data-campo="obs"]').value.replace(/;/g, ',').trim();
+
+        if (tutor || tel || pet || obs) {
+          csv += `${num};${tutor};${tel};${pet};${obs}\n`;
+        }
+      });
+
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `ficha_atendimento_${dataAtualISO}.csv`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+    }
+
+    inputResp.addEventListener('input', salvarDiaAtual);
+
+    // Inicia na data de hoje
+    selecionarData(obterHojeISO());
+  </script>
+</body>
+</html>
